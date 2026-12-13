@@ -1,0 +1,445 @@
+/* ==========================================================================
+   The Library Workers' Field Guide — restorativelibrary.org
+   Site stylesheet, written December 2026 when the site moved off Squarespace.
+
+   How the pages are put together:
+   - Each page is a stack of <section class="page-section"> bands.
+   - Each band's data-section-theme picks one of the colour schemes below.
+   - Inside a band, a grid places every box. Where each box sits is written
+     into the page itself (the <style> block before each grid), so this file
+     only supplies what surrounds it: colours, type, spacing, header, menu.
+   ========================================================================== */
+
+/* ---------- 1. Palette and measurements --------------------------------- */
+
+:root {
+  --pale:   #f1f6ea;   /* pale green, the site's default background */
+  --gold:   #ebcb8b;
+  --forest: #2a3617;
+  --black:  #000;
+  --white:  #fff;
+
+  /* the page grids refer to these names */
+  --black-hsl: 0, 0%, 0%;
+  --white-hsl: 0, 0%, 100%;
+  --sqs-site-max-width: 1800px;
+  --sqs-site-gutter: 4vw;
+  --sqs-mobile-site-gutter: 6vw;
+
+  --body-font: 'Poppins', sans-serif;
+  --heading-font: 'futura-pt', sans-serif;   /* Jost, see fonts.css */
+
+  /* Type grows with the window up to 1800px wide (desktop) and with the
+     screen's height on phones, so long words never crowd a small screen. */
+  --unit: min(1vw, 18px);
+}
+@media (max-width: 767px) {
+  :root { --unit: min(1vh, 9px); }
+}
+
+/* ---------- 2. Colour schemes (one per band style) ---------------------- */
+/* bg: band background      ink/head/link: text, headings, links
+   title: site title + menu links in the header
+   box-*: colours inside the coloured text boxes
+   btn-*: buttons            menu: the phone menu overlay              */
+
+:root,
+[data-section-theme=""],
+[data-section-theme="light"] {
+  --bg: var(--pale);  --ink: var(--black); --head: var(--black); --link: var(--black); --title: var(--black);
+  --box-bg: var(--white); --box-ink: var(--black); --box-head: var(--black); --box-link: var(--black);
+  --btn-bg: var(--black); --btn-ink: var(--white);
+}
+[data-section-theme="white"] {
+  --bg: var(--white); --ink: var(--black); --head: var(--black); --link: var(--black); --title: var(--black);
+  --box-bg: var(--gold); --box-ink: var(--black); --box-head: var(--black); --box-link: var(--black);
+  --btn-bg: var(--black); --btn-ink: var(--white);
+}
+[data-section-theme="white-bold"] {
+  --bg: var(--white); --ink: var(--black); --head: var(--black); --link: var(--black); --title: var(--black);
+  --box-bg: var(--pale); --box-ink: var(--black); --box-head: var(--black); --box-link: var(--black);
+  --btn-bg: var(--black); --btn-ink: var(--white);
+}
+[data-section-theme="bright"] {
+  --bg: var(--gold);  --ink: var(--black); --head: var(--black); --link: var(--black); --title: var(--black);
+  --box-bg: var(--black); --box-ink: var(--gold); --box-head: var(--gold); --box-link: var(--gold);
+  --btn-bg: var(--black); --btn-ink: var(--gold);
+}
+[data-section-theme="black"] {
+  --bg: var(--black); --ink: var(--white); --head: var(--white); --link: var(--gold); --title: var(--white);
+  --box-bg: var(--white); --box-ink: var(--black); --box-head: var(--black); --box-link: var(--gold);
+  --btn-bg: var(--gold); --btn-ink: var(--black);
+}
+[data-section-theme="dark-bold"] {
+  --bg: var(--forest); --ink: var(--white); --head: var(--gold); --link: var(--gold); --title: var(--gold);
+  --box-bg: var(--white); --box-ink: var(--black); --box-head: var(--black); --box-link: var(--gold);
+  --btn-bg: var(--gold); --btn-ink: var(--black);
+}
+[data-section-theme="bright-inverse"] {
+  --bg: var(--black); --ink: var(--gold); --head: var(--gold); --link: var(--gold); --title: var(--gold);
+  --box-bg: var(--gold); --box-ink: var(--black); --box-head: var(--black); --box-link: var(--black);
+  --btn-bg: var(--gold); --btn-ink: var(--black);
+}
+
+/* ---------- 3. Base ----------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--pale);
+  color: var(--ink);
+  font-family: var(--body-font);
+  font-weight: 300;
+  font-size: 1rem;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img { max-width: 100%; }
+a { color: inherit; }
+strong, b { font-weight: 700; }
+
+.visually-hidden, .v6-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.header-skip-link {
+  position: absolute; left: -9999px; top: 1rem; z-index: 1000;
+  padding: .6em 1em; background: var(--gold); color: var(--black);
+  font-weight: 500; text-decoration: none;
+}
+.header-skip-link:focus { left: 1rem; }
+
+/* ---------- 4. Type ----------------------------------------------------- */
+/* Each size is 1rem plus a multiple of --unit.                            */
+
+h1, h2, h3, h4 {
+  font-family: var(--heading-font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--head);
+  margin: 2rem 0;
+}
+h1 { font-size: calc(1rem + 3.6 * var(--unit)); line-height: 1.232; }
+h2 { font-size: calc(1rem + 2.16 * var(--unit)); line-height: 1.2992; }
+h3 { font-size: calc(1rem + 1.44 * var(--unit)); line-height: 1.3328; }
+h4 { font-size: calc(1rem + 0.72 * var(--unit)); line-height: 1.3664; }
+
+p { margin: 1rem 0; color: var(--ink); }
+p:empty::before { content: '\200b'; }   /* empty paragraphs keep a line of space */
+p.sqsrte-large { font-size: calc(1rem + 0.6 * var(--unit)); line-height: 1.8; }
+p.sqsrte-small { font-size: calc(1rem - 0.12 * var(--unit)); line-height: 1.8; }
+@media (min-width: 768px) {
+  p.sqsrte-small { font-size: clamp(12px, calc(1rem - 0.12vw), 14.4px); }
+}
+
+.sqs-html-content > :first-child { margin-top: 0; }
+.sqs-html-content > :last-child { margin-bottom: 0; }
+
+.sqs-html-content a { white-space: normal; color: var(--link); text-decoration: underline; }
+.sqs-html-content h1 a, .sqs-html-content h2 a, .sqs-html-content h3 a, .sqs-html-content h4 a { color: inherit; }
+
+.sqs-html-content ul, .sqs-html-content ol { margin: 1rem 0; padding-left: 40px; }
+.sqs-html-content li { margin: 0; }
+.sqs-html-content li::marker { font-size: .8em; }
+.sqs-html-content li > p { margin: .5rem 0; }
+
+/* text inside the coloured boxes */
+.sqs-background-enabled { --ink: var(--box-ink); --head: var(--box-head); --link: var(--box-link); }
+
+/* ---------- 5. Page bands (sections) ------------------------------------ */
+
+.page-section {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+[data-section-theme] { color: var(--ink); }
+.sqs-background-enabled { color: var(--box-ink); }
+.section-background { overflow: hidden; }
+[data-fluid-engine] { position: relative; }
+.section-border, .section-background {
+  position: absolute;
+  inset: 0;
+  background-color: var(--bg);
+}
+.section-border { background-color: var(--pale); }
+.background-width--full-bleed > .section-border { background-color: var(--bg); }
+.content-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+}
+.content-wrapper > .content { width: 100%; }
+
+/* band heights and their inner spacing */
+.section-height--small  { min-height: 33vh; }
+.section-height--medium { min-height: 66vh; }
+.section-height--small  > .content-wrapper { padding-block: calc(3.3 * var(--band)); }
+.section-height--medium > .content-wrapper { padding-block: calc(6.6 * var(--band)); }
+.page-section { --band: 1vmax; }   /* the larger of 1% of the width or height */
+
+/* inset bands sit inside a margin of the default background */
+.background-width--inset { padding: 4vw; }
+.background-width--inset > .section-border > .section-background { inset: 4vw; }
+
+/* the first band sits under the header, which floats over it */
+#page-regions > .region:first-child > .page-section:first-child {
+  padding-top: var(--header-height, 0px);
+}
+
+/* the grid inside each band (its rows and columns are set on each page) */
+.fluid-engine { width: 100%; }
+.fe-block { position: relative; }
+.fe-block > .sqs-block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.fe-block .sqs-block-content { width: 100%; }
+.sqs-html-content { position: relative; }
+
+/* coloured text boxes; each box sets its own corner roundness and padding */
+.sqs-background-enabled {
+  background-color: var(--box-bg);
+  border-radius: var(--tweak-text-block-radius, 0);
+}
+
+/* ---------- 6. Images --------------------------------------------------- */
+/* The image simply fills its box and is fitted inside it.                 */
+
+.sqs-block-image > .sqs-block-content,
+.fluid-image-component-root,
+.fluid-image-component-root .fluid-image-animation-wrapper,
+.fluid-image-component-root .fluid-image-container,
+.fluid-image-component-root .js-content-mode-element-wrapper,
+.fluid-image-component-root .js-content-mode-element,
+.sqs-block-image-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.fluid-image-component-root .fluid-image-animation-wrapper { display: flex; align-items: center; }
+.fluid-image-container { position: relative; overflow: hidden; }
+/* pinned inside the box, so a picture never stretches its row of the grid */
+.sqs-block-image-link { position: absolute; inset: 0; text-decoration: none; }
+.fluid-image-component-root img[data-sqsp-image-block-image] {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: var(--image-component-object-fit, contain);
+  object-position: var(--image-component-focal-point, 50% 50%);
+}
+.image-component-container-fit.image-position-left   img[data-sqsp-image-block-image] { object-position: 0% 50%; }
+.image-component-container-fit.image-position-right  img[data-sqsp-image-block-image] { object-position: 100% 50%; }
+.image-component-container-fit.image-position-center img[data-sqsp-image-block-image] { object-position: 50% 50%; }
+.fluidImageOverlay { display: none; }
+/* each image box shows its desktop or phone version (set on the page) */
+.js-content-mode-element-wrapper { display: none; }
+
+/* ---------- 7. Buttons -------------------------------------------------- */
+
+.sqs-block-button > .sqs-block-content { flex: 1; display: flex; flex-direction: column; }
+.sqs-block-button-container { display: flex; justify-content: center; width: 100%; }
+.sqs-block-button-container.sqs-stretched { flex: 1; }   /* button fills its box */
+.sqs-block-button-element, .sqs-button-element--primary.sqs-block-button-element {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 1.17em;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: var(--body-font);
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: .02em;
+  text-align: center;
+  text-decoration: none;
+}
+.sqs-block-button-element:hover { opacity: .85; }
+
+/* ---------- 8. Header --------------------------------------------------- */
+
+.header {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  z-index: 1001;
+  color: var(--title);
+  line-height: 1;
+}
+.header-announcement-bar-wrapper { position: relative; z-index: 1001; padding: 6vw; }   /* stays above the open menu */
+.header-border, .header-dropshadow, .header-background, .sqs-announcement-bar-dropzone { display: none; }
+.header-inner { position: relative; display: flex; align-items: center; }
+.header-display-desktop, .header-display-mobile { width: 100%; align-items: center; }
+.header-display-desktop { display: none; }
+.header-display-mobile  { display: flex; }
+.header-actions, .showOnMobile, .showOnDesktop { display: none; }
+
+.header-title { text-align: center; }
+.header-title-text {
+  font-family: var(--heading-font);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: var(--title);
+}
+.header-title-text a { color: inherit; text-decoration: none; }
+
+/* Beck's own addition from the original site: "THE" above the title and
+   the subtitle below it. */
+.header-title-text a { display: block; }
+.header-title-text a::before { content: 'THE'; display: block; font-size: .5em; line-height: normal; }
+.header-title-text a::after { content: 'TO DESIGNING & DISCOVERING RESTORATIVE ENVIRONMENTS'; display: block; font-size: .5em; line-height: normal; }
+
+.header-nav { margin-top: 1.1vw; text-align: center; }
+.header-nav-list { display: inline-flex; justify-content: center; }
+.header-nav-item { display: flex; margin: 0 1vw; line-height: 2.8; text-transform: uppercase; white-space: nowrap; }
+.header-nav-item a { display: flex; align-items: center; padding: .1em 0; color: var(--title); text-decoration: none; }
+.header-nav-item a:hover { opacity: .7; }
+.header-nav-item--active a {   /* a thin line along the bottom of the link */
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 calc(100% - .1em) / 100% 1px;
+}
+
+/* phones: menu button on the left, title centred */
+.header-display-mobile .header-title-nav-wrapper { flex: 1; display: flex; justify-content: center; }
+.header-display-mobile .header-title { width: 100%; }
+.header-display-mobile .header-title-text {
+  padding-right: 50px;
+  font-size: calc(1rem + 1.8 * var(--unit));
+  font-weight: 700;
+  line-height: 1.4;
+}
+.header-display-mobile .header-nav { display: none; }
+
+.header-burger { display: flex; align-items: center; }
+.header-burger-btn {
+  position: relative;
+  padding: 1px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.burger-box { position: relative; width: 35px; height: 35px; }
+.burger-inner > div {
+  position: absolute; left: 0;
+  width: 35px; height: 3px;
+  background: currentColor;
+  transition: transform .25s ease, opacity .25s ease;
+}
+.burger-inner .top-bun    { top: 7px; }
+.burger-inner .patty      { top: 16px; }
+.burger-inner .bottom-bun { top: 26px; }
+.burger--active .burger-inner .top-bun    { transform: translateY(9.5px) rotate(45deg); }
+.burger--active .burger-inner .patty      { transform: scaleX(0); }
+.burger--active .burger-inner .bottom-bun { transform: translateY(-9.5px) rotate(-45deg); }
+
+@media (min-width: 800px) {
+  .header-announcement-bar-wrapper { padding: 1vw 4vw; }
+  .header-display-desktop { display: flex; justify-content: center; }
+  .header-display-mobile  { display: none; }
+  .header-display-desktop .header-title-nav-wrapper {
+    display: flex; flex-direction: column; align-items: center; width: 50%;
+  }
+  .header-display-desktop .header-title { width: 100%; }
+  .header-display-desktop .header-title-text {
+    font-size: calc(1rem + 1.2 * var(--unit));
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .header-display-desktop .header-burger { display: none; }
+}
+
+/* the phone menu that slides over the page */
+.header-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+.header-menu-bg { position: absolute; inset: 0; background: var(--bg); }
+.header-menu-nav { position: relative; }
+.header-menu-nav-item { padding: 0 4vw; text-transform: uppercase; }
+.header-menu-nav-item a {
+  display: inline-block;
+  margin: 5vw;
+  font-size: clamp(28px, 8.5vw, 48px);
+  line-height: 1;
+  color: var(--title);
+  text-decoration: none;
+}
+.header-menu-nav-item-content { display: flex; align-items: center; }
+body.header--menu-open { overflow: hidden; }
+.header--menu-open .header-menu { opacity: 1; visibility: visible; }
+/* while the menu is open the header takes the menu's colours */
+.header--menu-open .header { color: var(--black); }
+.header--menu-open .header .header-title-text { color: var(--black); }
+@media (min-width: 800px) { .header-menu { display: none; } }
+
+/* ---------- 9. Slideshow (Field Guide page) ----------------------------- */
+
+.sqs-gallery-container { position: relative; background: rgba(175, 175, 175, .1); }
+.sqs-gallery-block-slideshow .sqs-gallery { position: relative; width: 100%; overflow: hidden; }
+.sqs-gallery-block-slideshow .slide {
+  position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .4s ease;
+}
+.sqs-gallery-block-slideshow .slide.sqs-active-slide { opacity: 1; visibility: visible; }
+.sqs-gallery-block-slideshow .slide a,
+.sqs-gallery-block-slideshow .slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sqs-gallery-block-slideshow .color-overlay { display: none; }
+.sqs-gallery-controls a {
+  position: absolute; top: 50%; z-index: 2;
+  width: 44px; height: 60px; margin-top: -30px;
+  background: rgba(0, 0, 0, .12);
+  cursor: pointer;
+}
+.sqs-gallery-controls .previous { left: 0; }
+.sqs-gallery-controls .next { right: 0; }
+.sqs-gallery-controls a::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  width: 12px; height: 12px;
+  border-left: 2px solid #fff; border-bottom: 2px solid #fff;
+}
+.sqs-gallery-controls .previous::before { transform: translate(-30%, -50%) rotate(45deg); }
+.sqs-gallery-controls .next::before { transform: translate(-70%, -50%) rotate(-135deg); }
+.sqs-gallery-controls a:hover { background: rgba(0, 0, 0, .25); }
+
+/* ---------- 10. Card lookup (Lookup page) ------------------------------- */
+
+.rl-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.rl-lookup { position: relative; max-width: 22rem; margin: 0 auto; text-align: left; }
+.fe-block:has(.rl-lookup) { z-index: 5; }
+.rl-lookup-box {
+  display: flex; align-items: center; gap: .6rem; padding: .7rem .9rem;
+  background: rgba(255, 255, 255, .35); border: 1px solid rgba(0, 0, 0, .25); border-radius: 3px; color: #333;
+}
+.rl-lookup-box input {
+  flex: 1; min-width: 0; border: 0; background: transparent; font: inherit; font-size: 1rem; color: #000; outline: none;
+}
+.rl-lookup-box:focus-within { border-color: #000; }
+.rl-lookup-results {
+  list-style: none; margin: .35rem 0 0; padding: .35rem; position: absolute; left: 0; right: 0; top: 100%;
+  background: #fff; border-radius: 3px; box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+  max-height: min(60vh, 26rem); overflow-y: auto; z-index: 10;
+}
+.rl-lookup-results:empty { display: none; }
+.rl-lookup-results li { margin: 0; padding: 0; }
+.rl-lookup-results a { display: block; padding: .5rem .7rem; color: #000; text-decoration: none; border-radius: 3px; }
+.rl-lookup-results a:hover, .rl-lookup-results a:focus { background: #f1ead8; }
+.rl-lookup-results .rl-num { font-weight: 700; margin-right: .35rem; }
+.rl-lookup-results .rl-none { padding: .45rem .9rem; opacity: .75; }

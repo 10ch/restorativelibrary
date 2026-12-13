@@ -1,0 +1,68 @@
+# The Library Workers' Field Guide to Designing and Discovering Restorative Environments
+
+> A free guidebook and 24 activity cards that help library workers recognize environments that deplete and restore attention, and build the design skills to protect and restore attention in libraries. Created in 2022 by Beck Tench through a participatory design process with library workers, creatives, and students. Licensed CC BY-NC-SA 4.0.
+
+Each activity card has a call number (for example 001.20). Card pages give the time, materials, and people needed, step-by-step instructions, ways to extend the activity, reflection questions, and often a printable template or worked example.
+
+## Background
+
+- [Restorative Environments](https://www.restorativelibrary.org/environments): Restorative environments are the secret spots we go to feel whole and grounded. Environmental psychologists have shown they restore attention when four conditions meet at once: being away, compatibility, extent, and soft fascination.
+- [Attention Restoration](https://www.restorativelibrary.org/attention): How attention works: directed attention takes effort and wears out in demanding environments, leading to Directed Attention Fatigue (irritability, stress, errors, poor self-control). It rests and restores when effortless attention is evoked.
+- [Who and What](https://www.restorativelibrary.org/about): Who the guide is for and how it was made: with and for library workers, especially those experiencing low morale and burnout, through interviews, focus groups, and participatory workshops.
+- [Field Guide](https://www.restorativelibrary.org/fieldguide): Download the free, 40-ish page field guide: how attention is depleted and restored, why technology companies are incentivized to distract us, restorative environments and contemplative practices, and the design process.
+
+## Activity cards
+
+### Draw
+
+- [001.10 Visual Alphabet](https://www.restorativelibrary.org/00110) (2+ minutes): Drawing is an essential design skill that naturally cultivates present-moment awareness. It can be scary to draw, but it’s this activity is low stakes and a great way to practice risk-taking.
+- [001.20 Squiggle Birds](https://www.restorativelibrary.org/00120) (5+ minutes): This activity is perfect for practicing a bit of courage. It may seem silly, but deciding where that first dot or line goes can be surprisingly daunting.
+- [001.30 Zen of Seeing](https://www.restorativelibrary.org/00130) (10+ minutes): This activity helps us be aware while drawing. It also asks us to let go of any attachment we have to how the drawing turns out
+
+### Write
+
+- [002.10 Freewriting](https://www.restorativelibrary.org/00210) (20+ minutes): Freewriting can help us to understand what we really think and feel. It taps into our stream-of-consciousness and gives those thoughts a space to be documented.
+- [002.20 Leads To](https://www.restorativelibrary.org/00220) (20+ minutes): To make change, we need to imagine it. One way to do this is to mind map the chain of events that occur so that something that starts small leads to substantial shifts in your organization (or life).
+- [002.30 Visioning](https://www.restorativelibrary.org/00230) (30+ minutes): Visioning can be a powerful way to exercise your restorative imagination. In this activity, you will write a description of a future where your restoration is supported in life and work.
+
+### Explore
+
+- [003.10 Site Visit](https://www.restorativelibrary.org/00310) (20+ minutes): Part of the work of designing and discovering restorative environments is seeing the environments we spend a lot of time in with new eyes.
+- [003.20 Restorative Enventory](https://www.restorativelibrary.org/00320) (20+ minutes): It can be hard for us to recognize the restorative potential around us, especially when we are in a moment of attention fatigue.
+- [003.30 Allies and Adversaries](https://www.restorativelibrary.org/00330): We spend much of our days surrounded by distractions, but we are also surrounded by untapped restorative potential.
+
+### Notice
+
+- [004.10 Noticing Practice](https://www.restorativelibrary.org/00410): A great way to become a better noticer is to have something to practice noticing with every where you go. This builds our muscle of remembering to notice the world around us.
+- [004.20 Tree of Contemplative Practices](https://www.restorativelibrary.org/00420) (20+ minutes): We usually think of the word “contemplative” as a, solitary and quiet way to be, but as you’ll see on the Tree of Contemplative Practices, there are many ways to be contemplative.
+- [004.30 Doing Nothing](https://www.restorativelibrary.org/00430) (20+ minutes): Doing nothing sounds simple, but it can be very difficult to actually do. This activity gives you permission to do nothing and see what comes up for you when you try.
+
+### Listen
+
+- [005.10 Come Back Circle](https://www.restorativelibrary.org/00510): Often when we’re in a group conversation, instead of actually listening, we rehearse what we’re going to say or we rehash what we’ve said. It can be challenging to stay in the moment and truly listen.
+- [005.20 Empathy Map](https://www.restorativelibrary.org/00520): We’re often taught to be empathic means to relate to someone’s suffering, but in this exercise, instead of connecting over shared struggle, we make space and listen.
+- [005.30 Clint's Circle](https://www.restorativelibrary.org/00530): Clint’s Circle helps everyone in a group contribute to the conversation in a way that feels comfortable for them. It’s also a great way to practice presence while listening and speaking.
+
+### Inspiration
+
+- [101.10 Rabbit Hole](https://www.restorativelibrary.org/10110): Give yourself permission to dive deeply into something that interests you (better yet, make it something about restoration!).
+- [101.20 Field Observation](https://www.restorativelibrary.org/10120) (20+ minutes): Give yourself time and space to watch what people do in various library environments and see what ideas it inspires.
+- [101.30 Go Along](https://www.restorativelibrary.org/10130): The Go Along is a qualitative research method used to conduct place-based interviews.
+
+### Ideation
+
+- [102.10 Comfort Chaos](https://www.restorativelibrary.org/10210) (2+ minutes): It can be helpful to map where you and your team are at different points in the design process. Comfort zones can be places to rest and recover.
+- [102.20 How Might We](https://www.restorativelibrary.org/10220) (10+ minutes): Part of ideation is discovering what we think after we’ve exhausted the usual thoughts. How Might We (HMW) questions help us generate many possibilities.
+- [102.30 Hasty Eights](https://www.restorativelibrary.org/10230): Hasty Eights helps you get the obvious directions out of the way and pushes you to consider what else you might do.
+
+### Iteration
+
+- [103.10 I Just Called To Say](https://www.restorativelibrary.org/10310): The design process can be discouraging at times. This activity helps us to generate self compassion in moments of disappointment.
+- [103.20 Kudos Questions Concerns](https://www.restorativelibrary.org/10320) (10+ minutes): In the iteration stage, you need lots of feedback from others to evaluate your idea.
+- [103.30 Playing Pretend](https://www.restorativelibrary.org/10330) (20+ minutes): Roleplaying is a common approach to prototyping. Because you can rely on your imagination, you save time you’d otherwise spend making artifacts to test your idea.
+
+## Downloads
+
+- [The Field Guide (PDF)](https://www.restorativelibrary.org/s/Library-Workers-Field-Guide.pdf): the full guidebook.
+- [All activities](https://www.restorativelibrary.org/activities): every card, grouped by category.
+- [Card lookup](https://www.restorativelibrary.org/lookup): find a card by its call number.

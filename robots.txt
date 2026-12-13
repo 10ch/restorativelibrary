@@ -1,0 +1,6 @@
+# Everyone is welcome to read and index this site, including search engines
+# and AI assistants. The content is licensed CC BY-NC-SA 4.0.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.restorativelibrary.org/sitemap.xml

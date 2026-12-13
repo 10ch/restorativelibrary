@@ -1,0 +1,28 @@
+/* Self-hosted, open-licensed fonts (SIL OFL; licenses in assets/fonts).
+   The original site used Futura PT through Squarespace's Adobe Fonts license;
+   Jost is a free near-equivalent and is served under the same family name
+   so the original styles apply unchanged. */
+@font-face{font-family:'futura-pt';font-style:normal;font-weight:400;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'futura-pt';font-style:italic;font-weight:400;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'futura-pt';font-style:normal;font-weight:500;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'futura-pt';font-style:italic;font-weight:500;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-500-italic.woff2') format('woff2')}
+@font-face{font-family:'futura-pt';font-style:normal;font-weight:600;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'futura-pt';font-style:italic;font-weight:600;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-600-italic.woff2') format('woff2')}
+@font-face{font-family:'futura-pt';font-style:normal;font-weight:700;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'futura-pt';font-style:italic;font-weight:700;font-display:swap;size-adjust:96%;src:url('../fonts/jost-latin-700-italic.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:300;font-display:swap;src:url('../fonts/poppins-latin-300-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:300;font-display:swap;src:url('../fonts/poppins-latin-300-italic.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/poppins-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:400;font-display:swap;src:url('../fonts/poppins-latin-400-italic.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/poppins-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:500;font-display:swap;src:url('../fonts/poppins-latin-500-italic.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/poppins-latin-600-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:600;font-display:swap;src:url('../fonts/poppins-latin-600-italic.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:normal;font-weight:700;font-display:swap;src:url('../fonts/poppins-latin-700-normal.woff2') format('woff2')}
+@font-face{font-family:'Poppins';font-style:italic;font-weight:700;font-display:swap;src:url('../fonts/poppins-latin-700-italic.woff2') format('woff2')}
+:root{
+  /* Jost runs about 7% wider than Futura PT; these two settings bring line
+     lengths back to the original so headings break in the same places. */
+  --heading-font-letter-spacing:-0.02em;
+  --site-title-font-letter-spacing:-0.02em;
+}
